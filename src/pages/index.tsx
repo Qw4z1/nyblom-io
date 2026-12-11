@@ -64,7 +64,7 @@ const Home: NextPage<HomeProps> = ({ posts }) => {
             .
           </p>
           <p className="text-2xl font-medium">
-            Having spent over a decade of building apps, teams and companies, I now focus on helping founders and senior leaders find their authentic leadership voice. To learn more about this, go to <Link  href="https://galantledarskap.se">galantledarskap.se</Link>.
+            Having spent over a decade of building apps, teams and companies, I now focus on helping founders and senior leaders find their authentic leadership voice.
           </p>
           <p className="text-2xl font-medium">If you want to learn more about me, feel free to browse this website! Start with my <Link href="/now">/nownownow</Link> page to get the latest news! 😇</p>
           <p className="text-2xl font-medium">
