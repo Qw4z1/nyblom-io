@@ -1,22 +1,21 @@
 import Link from "next/link";
+import { BOOKING_URL } from "../helpers/constants";
 
 const Announcement = () => {
   return (
     <div className="pt-8">
       <h2 className="italic">Heads up!</h2>
       <p className="italic">
-        Are you a CTO who is ready to take your leadership to the next level? Let me help you find your <Link href="/cto-coaching">Great CTO Within</Link>! 
-        <br/><br/>
-        👉 Book a{" "}
-        <Link href={"https://cal.com/nyblomio/discovery-call"}>
-          free discovery call
-        </Link>{" "}
-        and start transforming your vision into action today. 
-        <br/><br/>
-        Not a CTO? No
-        problem! Book a{" "}
-        <Link href={"https://cal.com/nyblomio/claritycall"}>Clarity Call</Link>{" "}
-        to tackle your toughest challenges and accelerate your business.
+        Are you a founder or CEO with a hard decision in front of you? I{" "}
+        <Link href="/founder-coaching">coach founders and CEOs</Link> who have
+        to lead both people and AI.
+        <br />
+        <br />
+        👉{" "}
+        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+          Book a 20-minute call
+        </a>{" "}
+        and tell me what you&apos;re working on.
       </p>
     </div>
   );

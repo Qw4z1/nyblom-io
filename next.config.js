@@ -23,13 +23,23 @@ module.exports = {
         permanent: true,
       },
       {
+        source: '/cto-coaching',
+        destination: '/founder-coaching',
+        permanent: true,
+      },
+      {
+        source: '/cto-coaching/workshops',
+        destination: '/founder-coaching',
+        permanent: true,
+      },
+      {
         source: '/workshops',
-        destination: '/cto-coaching/workshops',
+        destination: '/founder-coaching',
         permanent: true,
       },
       {
         source: '/nyblom-as-a-service/workshop',
-        destination: '/cto-coaching/workshops',
+        destination: '/founder-coaching',
         permanent: true,
       },
       {

@@ -10,6 +10,13 @@ import Script from "next/script";
 
 const montserrat = Montserrat({ subsets: ["latin"] });
 
+const navLinks = [
+  { text: "/Coaching", link: "/founder-coaching" },
+  { text: "/Report", link: "/report" },
+  { text: "/Blog", link: "/blog" },
+  { text: "/About", link: "/about" },
+];
+
 function MyApp({ Component, pageProps }: AppProps) {
   const [isNavExpanded, setIsNavExpanded] = useState(false);
 
@@ -19,7 +26,7 @@ function MyApp({ Component, pageProps }: AppProps) {
 
   return (
     <div className={montserrat.className}>
-      <nav className="w-full fixed px-2 sm:px-4 py-2.5 rounded-sm bg-white z-20">
+      <nav className="w-full fixed px-5 py-3 rounded-sm bg-white z-20">
         <div className="flex flex-wrap justify-between items-center mx-auto">
           <Link
             href="/"
@@ -57,34 +64,15 @@ function MyApp({ Component, pageProps }: AppProps) {
             id="navbar-default"
           >
             <ul className="flex flex-col p-4 mt-4 rounded-lg border border-gray-100 md:flex-row md:space-x-8 md:mt-0 md:border-0 ">
-            <li className="mt-3 md:mt-0">
-                <NavBarLink
-                  text="/Blog"
-                  link="/blog"
-                  onClick={navLinkClickHandler}
-                />
-              </li>
-              <li className="mt-3 md:mt-0">
-                <NavBarLink
-                  text="/Clarity Call"
-                  link="/clarity-call"
-                  onClick={navLinkClickHandler}
-                />
-              </li>
-              <li className="mt-3 md:mt-0">
-                <NavBarLink
-                  text="/About"
-                  link="/about"
-                  onClick={navLinkClickHandler}
-                />
-              </li>
-              <li className="mt-3 md:mt-0">
-                <NavBarLink
-                  text="/Now"
-                  link="/now"
-                  onClick={navLinkClickHandler}
-                />
-              </li>
+              {navLinks.map((it) => (
+                <li key={it.link} className="mt-3 md:mt-0">
+                  <NavBarLink
+                    text={it.text}
+                    link={it.link}
+                    onClick={navLinkClickHandler}
+                  />
+                </li>
+              ))}
             </ul>
           </div>
         </div>

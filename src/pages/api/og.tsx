@@ -127,7 +127,7 @@ const Generic = async (searchParams: URLSearchParams) => {
             style={{
               fontFamily: '"Montserrat"',
               fontWeight: 800,
-              fontSize: 170,
+              fontSize: (title ?? "").length > 12 ? 100 : 170,
               lineHeight: "90%",
             }}
           >

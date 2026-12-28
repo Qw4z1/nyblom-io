@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React, { FC } from "react";
 import { LINKEDIN_URL } from "../helpers/constants";
 
@@ -10,7 +11,10 @@ const Footer: FC<FooterProps> = () => {
         <div className="flex flex-col">
           <p className="italic text-md">© 2026 Viktor Nyblom</p>
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-row gap-6">
+          <p className="text-md">
+            <Link href="/now">Now</Link>
+          </p>
           <p className="text-md">
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
               LinkedIn

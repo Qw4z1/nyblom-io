@@ -19,7 +19,7 @@ const About: NextPage<AboutPageProps> = ({ content }) => {
     <>
       <Head
         title={"About"}
-        description={"Viktor Nyblom | Coder, Coach and Catalyst"}
+        description={"I'm Viktor Nyblom. I coach founders and CEOs, and I like building and teaching."}
       />
       <div className="py-4 max-w-2xl flex flex-col justify-start items-start m-auto">
         <article>

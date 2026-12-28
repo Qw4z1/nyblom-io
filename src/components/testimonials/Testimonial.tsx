@@ -7,7 +7,7 @@ export type TestimonialProps = {
 };
 
 const Testimonial: FC<TestimonialProps> = ({
-  testimonial: { name, title, short, link },
+  testimonial: { name, title, short, link, translatedFrom },
 }) => {
   return (
     <div className="h-auto max-w-full bg-gray-100 rounded-lg">
@@ -18,6 +18,11 @@ const Testimonial: FC<TestimonialProps> = ({
         <figcaption className="px-4">
           <Link href={link}>{name}</Link>
           <div className="text-slate-700">{title}</div>
+          {translatedFrom && (
+            <div className="text-slate-700 text-sm">
+              Excerpt, translated from {translatedFrom}
+            </div>
+          )}
         </figcaption>
       </div>
     </div>

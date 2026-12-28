@@ -1,13 +1,12 @@
 import type { GetStaticProps, NextPage } from "next";
 import Link from "next/link";
+import BookCallButton from "../components/BookCallButton";
 import Card from "../components/Card";
 import { Head } from "../components/Head";
-import { LINKEDIN_URL } from "../helpers/constants";
 import { move } from "../helpers/array";
 import { daysBetween } from "../helpers/date";
 import { getPostFrontMatter } from "../helpers/getFrontMatter";
 import { PostFrontMatter } from "../types/posts";
-import InlineNewsletterForm from "../components/InlineNewsletterForm";
 
 type HomeCard = PostFrontMatter & { isNew: boolean };
 
@@ -50,32 +49,36 @@ const Home: NextPage<HomeProps> = ({ posts }) => {
   return (
     <>
       <Head
-        title="NyblomIO"
-        description="Over a decade of building apps, teams and companies."
+        title="Viktor Nyblom, coach for founders and CEOs"
+        description="I coach founders and CEOs who have to lead both people and AI."
       />
       <div className="max-w-2xl flex flex-col justify-start items-start m-auto pb-10">
-        <h1>Hi! 👋</h1>
+        <h1>Hi! 👋 I&apos;m Viktor.</h1>
         <div className="my-8">
-          <p className="text-2xl font-medium">
-            I&apos;m{" "}
+          <p className="text-lg leading-relaxed mb-5">
+            I coach <Link href="/founder-coaching">founders and CEOs</Link> who
+            have to lead both people and AI.
+          </p>
+          <p className="text-lg leading-relaxed mb-5">
+            I&apos;ve been a founder and a CTO, so I know what it&apos;s like to
+            carry the decisions. I call what&apos;s needed now hybrid
+            leadership. AI does more of the work, and your judgment matters more
+            than ever.
+          </p>
+          <p className="text-lg leading-relaxed mb-5">
+            I asked 27 founders, CEOs and executives how they make hard
+            decisions with AI.{" "}
             <strong>
-              <Link href="/about">Viktor Nyblom</Link>
+              <Link href="/report">Read what they told me</Link>.
             </strong>
-            .
           </p>
-          <p className="text-2xl font-medium">
-            Having spent over a decade of building apps, teams and companies, I now focus on helping founders and senior leaders find their authentic leadership voice.
+          <p className="text-lg leading-relaxed mb-5">
+            Want to work on this with me, on your own or with your whole
+            leadership team? Let&apos;s talk.
           </p>
-          <p className="text-2xl font-medium">If you want to learn more about me, feel free to browse this website! Start with my <Link href="/now">/nownownow</Link> page to get the latest news! 😇</p>
-          <p className="text-2xl font-medium">
-            Want to keep in touch?{" "}
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-              Connect with me on LinkedIn
-            </a>
-            .
-          </p>
+          <BookCallButton />
         </div>
-        <h2 className="mt-14">Popular from the blog:</h2>
+        <h2 className="mt-6">Popular from the blog:</h2>
         <div className="pb-8 pt-2">
           {posts.map((it) => (
             <Card
