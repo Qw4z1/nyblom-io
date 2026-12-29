@@ -101,3 +101,6 @@ export const founderCoachingTestimonials: iTestimonial[] = [
       "Viktor has a gift for bringing out the best in teams. Despite working remotely with developers overseas, he quickly grasped everyone's strengths and assigned tasks accordingly. Under his direction, we delivered features to market at record speed.\nBeyond his technical and management expertise, Viktor genuinely cares about the wellbeing of each team member. He has coached and motivated me through challenges, while celebrating accomplishments.\nI'm thankful for the chance to learn from this talented, compassionate leader. Viktor has made an immense impact on my career. It's leaders like him that make a company great.",
   },
 ];
+
+/** The landing page shows only the first three, all from founders. */
+export const homeTestimonials = founderCoachingTestimonials.slice(0, 3);

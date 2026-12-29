@@ -1,73 +1,38 @@
-import type { GetStaticProps, NextPage } from "next";
+import type { NextPage } from "next";
 import Link from "next/link";
 import BookCallButton from "../components/BookCallButton";
-import Card from "../components/Card";
 import { Head } from "../components/Head";
-import { move } from "../helpers/array";
-import { daysBetween } from "../helpers/date";
-import { getPostFrontMatter } from "../helpers/getFrontMatter";
-import { PostFrontMatter } from "../types/posts";
+import Testimonials from "../components/testimonials/Testimonials";
 
-type HomeCard = PostFrontMatter & { isNew: boolean };
-
-type HomeProps = {
-  posts: HomeCard[];
-};
-
-export const getStaticProps: GetStaticProps<HomeProps> = async () => {
-  const posts = await getPostFrontMatter();
-  const cards = posts.map((it) => {
-    return {
-      isNew: false,
-      ...it,
-    } as HomeCard;
-  });
-
-  // TODO add popular
-  let publishedPosts = cards
-    .filter((it) => it.published == true)
-    .sort((a, b) => (b.popular || 0) - (a.popular || 0))    
-    .slice(0, 5);
-
-  const latest = cards.reduce((previous, current) =>
-    previous.firstPublished < current.firstPublished ? current : previous
-  );
-
-  latest.isNew = daysBetween(latest.firstPublished, new Date()) < 7;
-  const latestIndex = publishedPosts.findIndex((it) => it.slug === latest.slug);
-
-  if (latestIndex > -1 && latest.isNew) {
-    publishedPosts = move(publishedPosts, latestIndex, 0);
-  } else if (latest.isNew) {
-    publishedPosts = [latest, ...publishedPosts];
-  }
-
-  return { props: { posts: publishedPosts }, revalidate: 60 };
-};
-
-const Home: NextPage<HomeProps> = ({ posts }) => {
+const Home: NextPage = () => {
   return (
     <>
       <Head
         title="Viktor Nyblom, coach for founders and CEOs"
-        description="I coach founders and CEOs who have to lead both people and AI."
+        description="I coach founders and CEOs who want to be extraordinarily successful in both life and business."
       />
       <div className="max-w-2xl flex flex-col justify-start items-start m-auto pb-10">
         <h1>Hi! 👋 I&apos;m Viktor.</h1>
         <div className="my-8">
           <p className="text-lg leading-relaxed mb-5">
             I coach <Link href="/founder-coaching">founders and CEOs</Link> who
-            have to lead both people and AI.
+            want to be extraordinarily successful in both life and business. A
+            lot of coaches focus on one or the other. I know you can&apos;t have
+            one without the other.
           </p>
           <p className="text-lg leading-relaxed mb-5">
             I&apos;ve been a founder and a CTO, so I know what it&apos;s like to
-            carry the decisions. I call what&apos;s needed now{" "}
-            <strong>hybrid leadership</strong>. AI does more of the work, and{" "}
-            <strong>your judgment matters more than ever.</strong>
+            carry the decisions. I also know what it&apos;s like to lose
+            yourself in them. In 2019{" "}
+            <Link href="/blog/breaking_point">I burned out</Link>. The company
+            was growing faster than I was, and the people closest to me paid for
+            it too. That&apos;s why I coach both the leader and the person.
           </p>
           <p className="text-lg leading-relaxed mb-5">
-            I asked 27 founders, CEOs and executives how they make hard
-            decisions with AI.{" "}
+            AI does more of the work now, and{" "}
+            <strong>your judgment matters more than ever.</strong> I call it{" "}
+            <strong>hybrid leadership</strong>. I asked 27 founders, CEOs and
+            executives how they make hard decisions with AI.{" "}
             <strong>
               <Link href="/report">Read what they told me</Link>.
             </strong>
@@ -78,25 +43,9 @@ const Home: NextPage<HomeProps> = ({ posts }) => {
           </p>
           <BookCallButton />
         </div>
-        <h2 className="mt-6">Popular from the blog:</h2>
-        <div className="pb-8 pt-2">
-          {posts.map((it) => (
-            <Card
-              title={it.title}
-              key={it.slug}
-              subtitle={it.excerpt}
-              publishedDate={it.firstPublished}
-              slug={it.slug}
-              isNew={it.isNew}
-            />
-          ))}
-        </div>
-        <Link
-          className="text-xl w-full text-center p-2 hover:p-2 hover:m-0"
-          href={"/blog"}
-        >
-          All posts
-        </Link>
+        <section className="w-full">
+          <Testimonials tKey="home" />
+        </section>
       </div>
     </>
   );

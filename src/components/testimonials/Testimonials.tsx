@@ -4,6 +4,7 @@ import {
   clarityCallTestimonials,
   iTestimonial,
   founderCoachingTestimonials,
+  homeTestimonials,
 } from "./util";
 
 export type TestimonialsProps = {
@@ -16,6 +17,8 @@ const Testimonials: FC<TestimonialsProps> = ({ tKey }) => {
     t = clarityCallTestimonials;
   } else if (tKey === "foundercoaching") {
     t = founderCoachingTestimonials;
+  } else if (tKey === "home") {
+    t = homeTestimonials;
   } else {
     t = [];
   }
