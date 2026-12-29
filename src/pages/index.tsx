@@ -61,9 +61,9 @@ const Home: NextPage<HomeProps> = ({ posts }) => {
           </p>
           <p className="text-lg leading-relaxed mb-5">
             I&apos;ve been a founder and a CTO, so I know what it&apos;s like to
-            carry the decisions. I call what&apos;s needed now hybrid
-            leadership. AI does more of the work, and your judgment matters more
-            than ever.
+            carry the decisions. I call what&apos;s needed now{" "}
+            <strong>hybrid leadership</strong>. AI does more of the work, and{" "}
+            <strong>your judgment matters more than ever.</strong>
           </p>
           <p className="text-lg leading-relaxed mb-5">
             I asked 27 founders, CEOs and executives how they make hard
