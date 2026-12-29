@@ -45,7 +45,8 @@ export const founderCoachingTestimonials: iTestimonial[] = [
   {
     name: "Kalle Mobeck",
     link: LINKEDIN_RECOMMENDATIONS_URL,
-    title: "Yesper.ai",
+    // His role when he wrote the recommendation (June 2026).
+    title: "CEO & Co-founder at Align",
     translatedFrom: "Swedish",
     short:
       "Through our work, he has helped me bring out my best qualities as a leader. He has given me space for self-reflection, but also the confidence to grow into my role as a company leader. […] I wish I had had someone like Viktor by my side during my first big journey.",

@@ -1,5 +1,4 @@
 import type { NextPage } from "next";
-import Link from "next/link";
 import BookCallButton from "../components/BookCallButton";
 import { Head } from "../components/Head";
 import { REPORT_PDF_PATH } from "../helpers/constants";
@@ -42,12 +41,20 @@ const Report: NextPage = () => {
           </p>
           <p>
             The report has five findings, the tools leaders have built to stay
-            on track, and what I think it all means. Here are three things that
-            stood out.
+            on track, and what I think it all means.
           </p>
         </div>
 
-        <h2 className="mb-4">What they told me</h2>
+        <h2>Read the whole report</h2>
+        <p>
+          <a href={REPORT_PDF_PATH} target="_blank" rel="noopener noreferrer">
+            Download the report
+          </a>{" "}
+          (PDF, 18 pages, 1.2 MB)
+        </p>
+
+        <h2 className="mt-10">What they told me</h2>
+        <p>Here are three things that stood out.</p>
         <ol className="space-y-6">
           {findings.map((it, index) => (
             <li key={it.title} className="flex items-baseline">
@@ -62,21 +69,14 @@ const Report: NextPage = () => {
           ))}
         </ol>
 
-        <h2 className="mt-14">Read the whole report</h2>
+        <h2 className="mt-14">What do you think?</h2>
         <p>
-          <a href={REPORT_PDF_PATH} target="_blank" rel="noopener noreferrer">
-            Download the report
-          </a>{" "}
-          (PDF, 18 pages, 1.2 MB)
+          Things are moving fast, and I&apos;m always curious to hear what
+          people think. Maybe you recognise yourself in the report. Maybe you
+          see it in a completely different way. Either way, I&apos;d love to
+          hear about it over a coffee.
         </p>
-
-        <h2 className="mt-14">Want to talk about it?</h2>
-        <p>
-          I <Link href="/founder-coaching">coach founders and CEOs</Link> who
-          have to lead both people and AI. Tell me about a decision you&apos;re
-          stuck on.
-        </p>
-        <BookCallButton />
+        <BookCallButton label="Book a remote coffee" />
       </div>
     </>
   );
